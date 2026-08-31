@@ -25,6 +25,8 @@ namespace GmDashboard.ViewModel
         public List<GitBase> Repos { get; set; }
         //Do we even need this?  This class is used for getting repos, updateing repos and pushing repos
         public IEnumerable<FileInfo> FilesAtCurrentLevel { get; set; }
+        //Second tab on the left list: PowerShell functions.
+        public IEnumerable<FileInfo> PowerShellFunctions { get; set; }
         private string UserName { get; set; }
         public CloudRepoViewModel(Creds user)
         {
@@ -38,6 +40,7 @@ namespace GmDashboard.ViewModel
             {
                 _gitUtility.CloneRepo(fileUtility.ChartsLocation, repo);
             }
+            PowerShellFunctions = fileUtility.LoadPowerShellFunctionsFromLocation();
         }
 
         [PreferredConstructorAttribute]

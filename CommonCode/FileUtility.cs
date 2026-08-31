@@ -212,6 +212,11 @@ namespace CommonCode.FileUtility
             }
         }
 
+        public IEnumerable<FileInfo> LoadPowerShellFunctionsFromLocation()
+        {
+            return LoadChartsFromLocation().Where(file => file.Extension == ".ps1");
+        }
+
         public void OpenFileLocation(FileInfo fileInfo)
         {
             Process.Start("explorer.exe", "/select," + fileInfo.FullName);
